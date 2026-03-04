@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #020202;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 850px;
+    height: 520px;
+    background: #111;
+    display: flex;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+    border: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.reverse { flex-direction: row-reverse; }
+
+.form-side {
+    flex: 1;
+    padding: 40px 50px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-side h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.input-group i {
+    position: absolute;
+    right: 0;
+    top: 12px;
+    color: #8a2be2;
+}
+
+.input-group label {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: #888;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -15px;
+    font-size: 12px;
+    color: #8a2be2;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 12px;
+    background: #8a2be2;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.main-btn:hover {
+    background: #a04ef6;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
+}
+
+.banner-side {
+    flex: 1;
+    background: linear-gradient(135deg, #4b0082 0%, #020202 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.banner-side h1 { font-size: 32px; margin-bottom: 15px; z-index: 1; }
+.banner-side p { font-size: 14px; opacity: 0.7; z-index: 1; }
+
+.error-msg { color: #ff4d4d; font-size: 12px; text-align: center; margin-bottom: 15px; }
+.bottom-link { text-align: center; margin-top: 15px; font-size: 13px; }
+.bottom-link a { color: #8a2be2; text-decoration: none; font-weight: bold; }

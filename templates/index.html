@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceAttend — Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root{--bg:#060608;--surface:#0e0e12;--border:rgba(255,255,255,0.07);--accent:#7c3aed;--accent2:#06b6d4;--green:#10b981;--text:#f1f0f5;--muted:#6b6880;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:var(--bg);min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--text);display:flex;flex-direction:column;overflow-x:hidden;}
+        .topbar{height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green));}
+
+        /* Blobs */
+        .blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.12;pointer-events:none;animation:drift 10s ease-in-out infinite alternate;}
+        .blob-1{width:600px;height:600px;background:var(--accent);top:-200px;left:-200px;}
+        .blob-2{width:500px;height:500px;background:var(--accent2);bottom:-150px;right:-150px;animation-delay:-5s;}
+        .blob-3{width:350px;height:350px;background:#ec4899;top:40%;left:40%;animation-delay:-3s;opacity:.07;}
+        @keyframes drift{from{transform:translate(0,0) scale(1);}to{transform:translate(40px,25px) scale(1.08);}}
+
+        /* Nav */
+        nav{display:flex;justify-content:space-between;align-items:center;padding:24px 60px;position:relative;z-index:10;animation:fadeDown .6s ease both;}
+        @keyframes fadeDown{from{opacity:0;transform:translateY(-15px);}to{opacity:1;transform:translateY(0);}}
+        .nav-brand{display:flex;align-items:center;gap:12px;}
+        .nav-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+        .nav-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;}
+        .nav-badge{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);color:var(--accent2);padding:5px 12px;border-radius:6px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+
+        /* Hero */
+        .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative;z-index:1;}
+        .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);color:#a78bfa;padding:7px 16px;border-radius:20px;font-size:.78rem;font-weight:600;letter-spacing:.06em;margin-bottom:28px;animation:slideUp .7s cubic-bezier(.16,1,.3,1) .1s both;}
+        .eyebrow-dot{width:5px;height:5px;border-radius:50%;background:#a78bfa;animation:pulse 2s infinite;}
+        @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+        @keyframes slideUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+
+        .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:24px;animation:slideUp .7s cubic-bezier(.16,1,.3,1) .2s both;}
+        .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .hero p{max-width:480px;color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:52px;animation:slideUp .7s cubic-bezier(.16,1,.3,1) .3s both;}
+
+        /* Cards */
+        .cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:slideUp .7s cubic-bezier(.16,1,.3,1) .4s both;}
+        .login-card{width:260px;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:34px 28px;text-decoration:none;transition:.3s;position:relative;overflow:hidden;}
+        .login-card::before{content:'';position:absolute;inset:0;opacity:0;transition:.3s;}
+        .staff-card::before{background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.15) 0%,transparent 60%);}
+        .student-card::before{background:radial-gradient(ellipse at 50% 0%,rgba(6,182,212,.15) 0%,transparent 60%);}
+        .login-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.12);}
+        .login-card:hover::before{opacity:1;}
+        .card-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;}
+        .staff-icon{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(124,58,237,.05));border:1px solid rgba(124,58,237,.2);}
+        .student-icon{background:linear-gradient(135deg,rgba(6,182,212,.2),rgba(6,182,212,.05));border:1px solid rgba(6,182,212,.2);}
+        .card-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+        .card-desc{color:var(--muted);font-size:.83rem;line-height:1.6;margin-bottom:24px;}
+        .card-btn{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;font-size:.85rem;font-weight:600;transition:.2s;}
+        .staff-btn{background:linear-gradient(135deg,var(--accent),#6d28d9);color:white;}
+        .student-btn{background:linear-gradient(135deg,var(--accent2),#0891b2);color:white;}
+        .login-card:hover .card-btn{opacity:.9;}
+
+        /* Register link row */
+        .register-row{display:flex;gap:14px;justify-content:center;margin-top:18px;animation:slideUp .7s cubic-bezier(.16,1,.3,1) .5s both;}
+        .reg-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:.2s;}
+        .reg-link:hover{color:var(--accent2);}
+        .reg-sep{color:rgba(107,104,128,.4);}
+
+        /* Footer */
+        footer{text-align:center;padding:30px;color:rgba(107,104,128,.4);font-size:.78rem;position:relative;z-index:1;}
+
+        @media(max-width:600px){nav{padding:20px 24px;}.hero h1{font-size:2.4rem;}.cards{flex-direction:column;align-items:center;}.login-card{width:100%;max-width:340px;}}
+    </style>
+</head>
+<body>
+    <div class="topbar"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <nav>
+        <div class="nav-brand">
+            <div class="nav-icon">🎓</div>
+            <span class="nav-name">FaceAttend</span>
+        </div>
+        <span class="nav-badge">AI Powered</span>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-eyebrow">
+            <div class="eyebrow-dot"></div>
+            Face Recognition System
+        </div>
+
+        <h1>Attendance,<br><span class="grad">Reimagined.</span></h1>
+        <p>AI-powered face recognition marks attendance instantly — no roll calls, no paper, no delays.</p>
+
+        <div class="cards">
+            <a href="{{ url_for('staff_login') }}" class="login-card staff-card">
+                <div class="card-icon staff-icon">🧑‍💼</div>
+                <div class="card-title">Staff Login</div>
+                <div class="card-desc">Manage attendance sessions, view reports and monitor student records.</div>
+                <div class="card-btn staff-btn">
+                    <span>Enter Portal</span>
+                    <i class="fa fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <a href="{{ url_for('student_login') }}" class="login-card student-card">
+                <div class="card-icon student-icon">🎒</div>
+                <div class="card-title">Student Login</div>
+                <div class="card-desc">Check your attendance percentage, track progress and view your status.</div>
+                <div class="card-btn student-btn">
+                    <span>View Dashboard</span>
+                    <i class="fa fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="register-row">
+            <a href="{{ url_for('staff_register') }}" class="reg-link">Register as Staff</a>
+            <span class="reg-sep">|</span>
+            <a href="{{ url_for('student_register') }}" class="reg-link">Register as Student</a>
+        </div>
+    </div>
+
+    <footer>© 2026 FaceAttend · AI Attendance System</footer>
+</body>
+</html>
